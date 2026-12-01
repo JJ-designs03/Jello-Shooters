@@ -4,7 +4,7 @@
   "division": "Division 4",
   "season": "Winter 2026",
   "leagueUrl": "https://www.ottawafootysevens.com/league_fixtures.seam?divisionId=6689",
-  "updated": "2026-11-23T14:35",
+  "updated": "2026-12-01T19:00",
   "games": [
     {
       "n": 1,
@@ -12,11 +12,11 @@
       "time": "7:00pm",
       "field": "RA Centre Turf (3)",
       "opp": "Kicki Sippi",
-      "gf": null,
-      "ga": null,
-      "shots": null,
-      "onTarget": null,
-      "saves": null,
+      "gf": 2,
+      "ga": 5,
+      "shots": 0,
+      "onTarget": 0,
+      "saves": 0,
       "note": ""
     }
   ],
