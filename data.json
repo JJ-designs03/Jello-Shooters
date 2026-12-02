@@ -4,7 +4,7 @@
   "division": "Division 4",
   "season": "Winter 2026",
   "leagueUrl": "https://www.ottawafootysevens.com/league_fixtures.seam?divisionId=6689",
-  "updated": "2026-12-01T19:00",
+  "updated": "2026-12-01T19:03",
   "games": [
     {
       "n": 1,
@@ -17,6 +17,19 @@
       "shots": 0,
       "onTarget": 0,
       "saves": 0,
+      "note": ""
+    },
+    {
+      "n": 2,
+      "date": "2026-12-07",
+      "time": "10:00pm",
+      "field": "uOttawa Lees (2)",
+      "opp": "Spotkick Murphys",
+      "gf": null,
+      "ga": null,
+      "shots": null,
+      "onTarget": null,
+      "saves": null,
       "note": ""
     }
   ],
