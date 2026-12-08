@@ -1,10 +1,12 @@
 {
+  "playoffSpots": 4,
+  "seasonGames": null,
   "team": "Jello Shooters",
   "league": "Monday Winter Co-Ed @ uOttawa",
   "division": "Division 4",
   "season": "Winter 2026",
   "leagueUrl": "https://www.ottawafootysevens.com/league_fixtures.seam?divisionId=6689",
-  "updated": "2026-12-02T08:26",
+  "updated": "2026-12-08T08:19",
   "games": [
     {
       "n": 1,
@@ -25,8 +27,8 @@
       "time": "10:00pm",
       "field": "uOttawa Lees (2)",
       "opp": "Spotkick Murphys",
-      "gf": null,
-      "ga": null,
+      "gf": 1,
+      "ga": 3,
       "shots": null,
       "onTarget": null,
       "saves": null,
@@ -36,7 +38,7 @@
       "n": 3,
       "date": "2026-12-14",
       "time": "9:00pm",
-      "field": "uOttawa Lees (2)",
+      "field": "uOttawa Lees (1)",
       "opp": "Hello FC",
       "gf": null,
       "ga": null,
@@ -59,7 +61,5 @@
       "note": ""
     }
   ],
-  "table": [],
-  "playoffSpots": 4,
-  "seasonGames": null
+  "table": []
 }
