@@ -121,6 +121,13 @@ footer{background:var(--gd);color:#fff;font-size:15px;border-top:6px solid #fff;
 footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:820px){.hero .wrap,.stats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .brand span{display:none}.stage{grid-template-columns:minmax(0,72px) minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fx li{grid-template-columns:4.6em minmax(0,1fr);padding:12px}.fx .sc{grid-column:2}table{font-size:13px}th,td{padding:8px 4px}}
+.gr{display:inline-block;font:800 13px/1 Archivo,sans-serif;border-radius:999px;padding:6px 11px;text-transform:uppercase;letter-spacing:.03em;color:#fff;white-space:nowrap}
+.gr.e{background:#1d8a46}.gr.w{background:#5aa83a}.gr.v{background:#c99a06;color:#111}.gr.t{background:#e0651b}.gr.x{background:#c0163a}
+td .gr{padding:4px 8px;font-size:12px}
+.bodds{margin-top:10px;padding-top:10px;border-top:2px dashed #2b332e;font-size:15px;color:#d6e2d9}
+.bodds .split{height:26px;margin:0 0 8px}
+.split .w{background:#1d8a46}.split .d{background:#6c7a70}.split .l{background:#c0163a}
+td:last-child{font-weight:400}td:nth-last-child(2){font-weight:900}
 </style>
 </head>
 <body>
@@ -129,7 +136,7 @@ footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-bet
     <symbol id="crest" viewBox="0 0 30 34"><path d="M15 1 L28 5 V16 C28 25 21 30 15 33 C9 30 2 25 2 16 V5 Z" fill="#d9143f" stroke="#fff" stroke-width="2"/><path d="M8 11 H22 L20 25 Q15 27 10 25 Z" fill="#ffd23d"/><circle cx="15" cy="8" r="3" fill="#fff"/></symbol>
   </defs>
 </svg>
-<nav><div class="wrap"><div class="brand"><svg class="crest"><use href="#crest"/></svg><span>Jello Shooters</span></div><a class="live" href="#next">Live score</a><a class="keep" href="score.html">Keep score</a><a href="#fixtures">Fixtures</a><a href="#stats">Stats</a><a href="#race">Playoffs</a><a href="#table">Table</a></div></nav>
+<nav><div class="wrap"><div class="brand"><svg class="crest"><use href="#crest"/></svg><span>Jello Shooters</span></div><a class="live" href="#next">Live score</a><a class="keep" href="score.html">Keep score</a><a href="#fixtures">Fixtures</a><a href="#odds">Odds</a><a href="#race">Playoffs</a><a href="#table">Table</a></div></nav>
 
 <header class="hero band">
   <svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -180,22 +187,20 @@ footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-bet
   <ul class="fx" id="fx"></ul>
 </div></section>
 
-<section class="band alt sec" id="stats"><div class="wrap">
-  <h2>How we're playing</h2>
-  <p class="sub">From our own match notes: shots, shots on target, and saves.</p>
-  <div class="stats">
-    <div class="meters" id="meters"></div>
-    <div id="pergame"></div>
-  </div>
+<section class="band alt sec" id="odds"><div class="wrap">
+  <h2>Our chances</h2>
+  <p class="sub" id="oddssub">How tough each game looks, based on every team's goals for and against so far.</p>
+  <ul class="fx" id="oddsList"></ul>
+  <p class="note" id="oddsnote"></p>
 </div></section>
 
-<section class="band alt sec" id="race"><div class="wrap">
+<section class="band sec" id="race"><div class="wrap">
   <h2>Road to the playoffs</h2>
   <p class="sub" id="racesub">Top 4 make the playoffs.</p>
   <div class="race" id="raceBody"></div>
 </div></section>
 
-<section class="band sec" id="table"><div class="wrap">
+<section class="band alt sec" id="table"><div class="wrap">
   <h2>League table</h2>
   <p class="sub" id="tsub">Division 4 standings.</p>
   <div id="tbl"></div>
@@ -208,7 +213,7 @@ footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-bet
 
 <script>
 {
-const FALLBACK={"playoffSpots":4,"seasonGames":null,"team":"Jello Shooters","league":"Monday Winter Co-Ed @ uOttawa","division":"Division 4","season":"Winter 2026","leagueUrl":"https://www.ottawafootysevens.com/league_fixtures.seam?divisionId=6689","updated":"2026-11-23T14:35","games":[{"n":1,"date":"2026-11-30","time":"7:00pm","field":"RA Centre Turf (3)","opp":"Kicki Sippi","gf":null,"ga":null,"shots":null,"onTarget":null,"saves":null,"note":""}],"table":[]};
+const FALLBACK={"playoffSpots":4,"seasonGames":null,"team":"Jello Shooters","league":"Monday Winter Co-Ed @ uOttawa","division":"Division 4","season":"Winter 2026","leagueUrl":"https://www.ottawafootysevens.com/league_fixtures.seam?divisionId=6689","updated":"2026-12-14T15:10","games":[{"n":1,"date":"2026-11-30","time":"7:00pm","field":"RA Centre Turf (3)","opp":"Kicki Sippi","gf":2,"ga":5,"note":""},{"n":2,"date":"2026-12-07","time":"10:00pm","field":"uOttawa Lees (2)","opp":"Spotkick Murphys","gf":1,"ga":3,"note":""},{"n":3,"date":"2026-12-14","time":"9:00pm","field":"uOttawa Lees (1)","opp":"Hello FC","gf":null,"ga":null,"note":""},{"n":4,"date":"2026-12-21","time":"8:00pm","field":"uOttawa Lees (1)","opp":"Last Spartans","gf":null,"ga":null,"note":""}],"divisionTeams":["Jello Shooters","Jello Shooters FC","Kicki Sippi","Spotkick Murphys","Hello FC","Liquorpool FC","Unathletico Ottawa","Last Spartans"],"results":[{"date":"2026-11-30","home":"Unathletico Ottawa","hg":6,"away":"Jello Shooters FC","ag":2},{"date":"2026-11-30","home":"Kicki Sippi","hg":5,"away":"Jello Shooters","ag":2},{"date":"2026-11-30","home":"Hello FC","hg":4,"away":"Liquorpool FC","ag":4},{"date":"2026-12-07","home":"Jello Shooters","hg":1,"away":"Spotkick Murphys","ag":3},{"date":"2026-12-07","home":"Kicki Sippi","hg":4,"away":"Jello Shooters FC","ag":0},{"date":"2026-12-07","home":"Unathletico Ottawa","hg":0,"away":"Hello FC","ag":2},{"date":"2026-12-07","home":"Liquorpool FC","hg":1,"away":"Last Spartans","ag":4}],"table":[{"pos":1,"team":"Kicki Sippi","gp":2,"w":2,"d":0,"l":0,"gf":9,"ga":2,"gd":7,"pts":6},{"pos":2,"team":"Hello FC","gp":2,"w":1,"d":1,"l":0,"gf":6,"ga":4,"gd":2,"pts":4},{"pos":3,"team":"Last Spartans","gp":1,"w":1,"d":0,"l":0,"gf":4,"ga":1,"gd":3,"pts":3},{"pos":4,"team":"Unathletico Ottawa","gp":2,"w":1,"d":0,"l":1,"gf":6,"ga":4,"gd":2,"pts":3},{"pos":5,"team":"Spotkick Murphys","gp":1,"w":1,"d":0,"l":0,"gf":3,"ga":1,"gd":2,"pts":3},{"pos":6,"team":"Liquorpool FC","gp":2,"w":0,"d":1,"l":1,"gf":5,"ga":8,"gd":-3,"pts":1},{"pos":7,"team":"Jello Shooters","gp":2,"w":0,"d":0,"l":2,"gf":3,"ga":8,"gd":-5,"pts":0},{"pos":8,"team":"Jello Shooters FC","gp":2,"w":0,"d":0,"l":2,"gf":2,"ga":10,"gd":-8,"pts":0}]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>typeof v==='number'&&isFinite(v);
@@ -219,8 +224,65 @@ const res=g=>num(g.gf)&&num(g.ga)?(g.gf>g.ga?'W':g.gf<g.ga?'L':'D'):'';
 const pct=(a,b)=>b>0?Math.round(a/b*100):null;
 const boardRows=(us,them,a,b)=>`<div class="row"><i style="background:var(--red)"></i><b>${esc(us)}</b><em>${a}</em></div><div class="row"><i style="background:#8a9a8f"></i><b>${esc(them)}</b><em>${b}</em></div>`;
 
+const same=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
+// Standings built from every posted Division 4 result (falls back to D.table if no results are stored).
+function buildTable(D){
+  const R=(D.results||[]).filter(r=>num(r.hg)&&num(r.ag));
+  if(!R.length) return (D.table||[]).slice();
+  const M=new Map();
+  const row=n=>{const k=String(n).trim().toLowerCase();if(!M.has(k))M.set(k,{team:String(n).trim(),gp:0,w:0,d:0,l:0,gf:0,ga:0});return M.get(k)};
+  (D.divisionTeams||[]).forEach(row);
+  R.forEach(r=>{const h=row(r.home),a=row(r.away);h.gp++;a.gp++;h.gf+=r.hg;h.ga+=r.ag;a.gf+=r.ag;a.ga+=r.hg;
+    if(r.hg>r.ag){h.w++;a.l++}else if(r.hg<r.ag){a.w++;h.l++}else{h.d++;a.d++}});
+  const T=[...M.values()].map(t=>({...t,gd:t.gf-t.ga,pts:3*t.w+t.d}));
+  T.sort((x,y)=>y.pts-x.pts||y.gd-x.gd||y.gf-x.gf||x.team.localeCompare(y.team));
+  T.forEach((t,i)=>t.pos=i+1);
+  return T;
+}
+// Simple strength model: each team's goals scored and conceded per game (pulled toward the
+// league average while few games are played), turned into expected goals and Poisson odds.
+function buildModel(T){
+  const gp=T.reduce((s,t)=>s+(+t.gp||0),0),gf=T.reduce((s,t)=>s+(+t.gf||0),0);
+  if(!gp) return null;
+  const mu=gf/gp,K=2,S=new Map();
+  T.forEach(t=>S.set(String(t.team).trim().toLowerCase(),{att:((+t.gf||0)+mu*K)/((+t.gp||0)+K),def:((+t.ga||0)+mu*K)/((+t.gp||0)+K)}));
+  return {mu,S,games:gp/2};
+}
+function odds(D,us,them){
+  const m=D.model;if(!m)return null;
+  const a=m.S.get(String(us).trim().toLowerCase()),b=m.S.get(String(them).trim().toLowerCase());
+  if(!a||!b)return null;
+  const l1=a.att*b.def/m.mu,l2=b.att*a.def/m.mu;
+  const pois=l=>{const p=[Math.exp(-l)];for(let k=1;k<=20;k++)p[k]=p[k-1]*l/k;return p};
+  const p1=pois(l1),p2=pois(l2);let w=0,d=0,L=0;
+  for(let i=0;i<=20;i++)for(let j=0;j<=20;j++){const q=p1[i]*p2[j];if(i>j)w+=q;else if(i<j)L+=q;else d+=q}
+  const t=w+d+L;w/=t;d/=t;L/=t;
+  const g=w>=.65?['Easy','e']:w>=.5?['Winnable','w']:w>=.33?['Even','v']:w>=.18?['Tough','t']:['Very tough','x'];
+  return {w,d,l:L,xg:l1,xga:l2,grade:g[0],gc:g[1]};
+}
+const P=x=>Math.round(x*100)+'%';
+function oddsCell(D,team,opp){
+  if(same(team,opp))return '';
+  const o=odds(D,team,opp);return o?`<span class="gr ${o.gc}">${P(o.w)}</span>`:'–';
+}
+function boardOdds(D,team,opp){
+  const o=odds(D,team,opp);if(!o)return '';
+  return `<div class="bodds"><div class="split" role="img" aria-label="Win ${P(o.w)}, draw ${P(o.d)}, loss ${P(o.l)}"><i class="w" style="width:${o.w*100}%">${o.w>.12?'W '+P(o.w):''}</i><i class="d" style="width:${o.d*100}%">${o.d>.12?'D '+P(o.d):''}</i><i class="l" style="width:${o.l*100}%">${o.l>.12?'L '+P(o.l):''}</i></div><span class="gr ${o.gc}">${o.grade}</span> <span>Win chance ${P(o.w)}</span></div>`;
+}
+function renderOdds(D,team,games){
+  const today=new Date();today.setHours(0,0,0,0);
+  const up=games.filter(g=>!res(g)&&toDate(g.date)>=today);
+  const m=D.model;
+  if(!m){$('oddsList').innerHTML='<li><div class="op">Odds appear once the first division results are in.</div></li>';$('oddsnote').textContent='';return}
+  $('oddsList').innerHTML=up.map(g=>{const d=toDate(g.date),o=odds(D,team,g.opp);
+    return `<li><div class="dt">${d.getDate()} ${MON[d.getMonth()]}<small>${DAY[d.getDay()]} · ${esc(g.time)}</small></div><div class="op">vs ${esc(g.opp)}<small>${o?`Win ${P(o.w)} · Draw ${P(o.d)} · Loss ${P(o.l)} · expected score ${o.xg.toFixed(1)}–${o.xga.toFixed(1)}`:'No results for this team yet'}</small></div><div class="sc">${o?`<span class="gr ${o.gc}">${o.grade}</span>`:''}</div></li>`}).join('')||'<li><div class="op">No upcoming games posted yet.</div></li>';
+  $('oddsnote').textContent=`Grades: Easy (65%+ win chance), Winnable (50–65%), Even (33–50%), Tough (18–33%), Very tough (under 18%). Based on ${Math.round(m.games)} division game${Math.round(m.games)===1?'':'s'} so far, so early-season odds swing a lot.`;
+}
+
 function render(D){
   const team=D.team||'Jello Shooters';
+  D.table=buildTable(D);
+  D.model=buildModel(D.table);
   const games=(D.games||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const played=games.filter(g=>res(g));
   const W=played.filter(g=>res(g)==='W').length,Dr=played.filter(g=>res(g)==='D').length,L=played.filter(g=>res(g)==='L').length;
@@ -237,7 +299,7 @@ function render(D){
   if(next){
     const d=toDate(next.date),days=Math.round((d-today)/864e5);
     const cd=days===0?'Matchday':days===1?'Tomorrow':'In '+days+' days';
-    $('next').innerHTML=`<div class="k"><span>Next match · Game ${esc(next.n)}</span><span>${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</span></div>${boardRows(team,next.opp,'–','–')}<div class="meta"><span class="cd">${cd}</span><span>Kick-off ${esc(next.time)}</span><span>${esc(next.field)}</span></div>`;
+    $('next').innerHTML=`<div class="k"><span>Next match · Game ${esc(next.n)}</span><span>${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</span></div>${boardRows(team,next.opp,'–','–')}<div class="meta"><span class="cd">${cd}</span><span>Kick-off ${esc(next.time)}</span><span>${esc(next.field)}</span></div>${boardOdds(D,team,next.opp)}`;
   }else if(last){
     $('next').innerHTML=`<div class="k"><span>Full time · Game ${esc(last.n)}</span></div>${boardRows(team,last.opp,last.gf,last.ga)}<div class="meta"><span>Next fixture not posted yet</span></div>`;
   }else{
@@ -251,25 +313,12 @@ function render(D){
     return `<li class="${r}"><div class="dt">${d.getDate()} ${MON[d.getMonth()]}<small>${DAY[d.getDay()]} · ${esc(g.time)}</small></div><div class="op">vs ${esc(g.opp)}<small>Game ${esc(g.n)} · ${esc(g.field)}${g.note?' · '+esc(g.note):''}</small></div><div class="sc">${sc}</div></li>`;
   }).join('')||'<li><div class="op">Fixtures appear once the league posts them.</div></li>';
 
-  const withShots=games.filter(g=>num(g.shots));
-  const sh=withShots.reduce((s,g)=>s+g.shots,0),ot=withShots.reduce((s,g)=>s+(num(g.onTarget)?g.onTarget:0),0);
-  const withSaves=games.filter(g=>num(g.saves)&&num(g.ga));
-  const sv=withSaves.reduce((s,g)=>s+g.saves,0),sga=withSaves.reduce((s,g)=>s+g.ga,0);
-  const conv=pct(played.filter(g=>num(g.shots)).reduce((s,g)=>s+g.gf,0),sh);
-  const m=[['Shot accuracy',pct(ot,sh),'%',`${ot} of ${sh} shots on target`],['Conversion',conv,'%','goals per shot'],['Save %',pct(sv,sv+sga),'%',`${sv} saves, ${sga} conceded`]];
-  $('meters').innerHTML=m.map(([l,v,u,note])=>{
-    const w=v===null?0:u==='%'?v:Math.min(100,v*5);
-    return `<div class="meter"><b>${l}<span>${v===null?'–':v+u}</span></b><div class="track"><i style="width:${w}%"></i></div><small style="color:var(--soft)">${v===null?'Not tracked yet':esc(note)}</small></div>`;
-  }).join('');
-  const maxS=Math.max(1,...withShots.map(g=>g.shots));
-  const off=sh-ot,acc=pct(ot,sh);
-  const splitHtml=sh?`<h3 style="font:700 20px/1.1 Oswald,sans-serif;text-transform:uppercase;margin:0">Accuracy: ${acc}% on target</h3><div class="split" role="img" aria-label="${ot} on target, ${off} off target"><i class="on" style="width:${ot/sh*100}%">${ot?ot:''}</i><i class="off" style="width:${off/sh*100}%">${off?off:''}</i></div><div class="splitkey"><span>${ot} on target</span><span>${off} off target</span><span>${sh} shots in ${withShots.length} game${withShots.length===1?'':'s'}</span></div><div style="height:18px"></div>`:'';
-  $('pergame').innerHTML=withShots.length?splitHtml+`<p class="key"><span><i style="background:color-mix(in srgb,var(--g1) 35%,transparent)"></i>Shots</span><span><i style="background:var(--g1)"></i>On target</span></p><div class="bars">${withShots.map(g=>`<div class="bar"><span>G${esc(g.n)}</span><div class="t"><i class="s" style="width:${g.shots/maxS*100}%"></i><i class="o" style="width:${(num(g.onTarget)?g.onTarget:0)/maxS*100}%"></i></div><em>${num(g.onTarget)?g.onTarget:0}/${g.shots} · ${pct(num(g.onTarget)?g.onTarget:0,g.shots)}%</em></div>`).join('')}</div>`:'<div class="empty">Shots per game show up here once we log our first match. Add shots, on target and saves in the tracker sheet after each game.</div>';
+  const T=D.table;
+  const nRes=(D.results||[]).length;
+  $('tsub').textContent=nRes?`Built by us from all ${nRes} Division 4 result${nRes===1?'':'s'} posted on the league site (the official table isn't updating). Win 3, draw 1, loss 0. "Our odds" is our chance of beating that team.`:'Division 4 standings.';
+  $('tbl').innerHTML=T.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Our odds</th></tr></thead><tbody>${T.map((r,i)=>`<tr class="${String(r.team).trim().toLowerCase()===String(team).trim().toLowerCase()?'me':''}${i===(D.playoffSpots||4)-1&&T.length>(D.playoffSpots||4)?' cut':''}"><td>${esc(r.pos)}</td><td>${esc(r.team)}</td><td>${esc(r.gp)}</td><td>${esc(r.w)}</td><td>${esc(r.d)}</td><td>${esc(r.l)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${num(r.gd)&&r.gd>0?'+':''}${esc(r.gd)}</td><td>${esc(r.pts)}</td><td>${oddsCell(D,team,r.team)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">The table fills in after the first round of games on November 30.</div>';
 
-  const T=D.table||[];
-  $('tsub').textContent=T.length?'Division 4 standings, copied from the league site.':'Division 4 standings.';
-  $('tbl').innerHTML=T.length?`<div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>${T.map((r,i)=>`<tr class="${String(r.team).trim().toLowerCase()===String(team).trim().toLowerCase()?'me':''}${i===(D.playoffSpots||4)-1&&T.length>(D.playoffSpots||4)?' cut':''}"><td>${esc(r.pos)}</td><td>${esc(r.team)}</td><td>${esc(r.gp)}</td><td>${esc(r.w)}</td><td>${esc(r.d)}</td><td>${esc(r.l)}</td><td>${esc(r.gf)}</td><td>${esc(r.ga)}</td><td>${num(r.gd)&&r.gd>0?'+':''}${esc(r.gd)}</td><td>${esc(r.pts)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">The table fills in after the first round of games on November 30.</div>';
-
+  renderOdds(D,team,games);
   renderRace(D,team,games);
   window.applyLive&&window.applyLive();
   if(D.updated){const u=new Date(D.updated);if(!isNaN(u)) $('upd').textContent=`Last updated ${DAY[u.getDay()]} ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}. Updated every morning.`;}
@@ -322,7 +371,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const app=initializeApp({apiKey:"AIzaSyBkSxEEqllHw0evWKav5T-1QODg3k9bejE",authDomain:"jello-shooters-869e4.firebaseapp.com",databaseURL:"https://jello-shooters-869e4-default-rtdb.firebaseio.com",projectId:"jello-shooters-869e4",appId:"1:531743862061:web:e574ebc18f06f73af037a4"});
 const db=getDatabase(app);
-const FEED={goal:"GOAL! Jello Shooters score",conceded:"Goal for the opponent",shot_on:"Shot on target",shot_off:"Shot off target",save:"Save by our keeper",tackle:"Tackle won"};
+const FEED={goal:"GOAL! Jello Shooters score",conceded:"Goal for the opponent"};
 let live=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ago=ms=>{const s=Math.max(0,Math.round((Date.now()-ms)/1000));return s<60?"just now":s<3600?Math.round(s/60)+" min ago":Math.round(s/3600)+" h ago"};
@@ -331,13 +380,12 @@ window.applyLive=function(){
   if(!active())return;
   const d=live,team=document.getElementById("team").textContent||"Jello Shooters";
   const n=x=>Number.isFinite(+x)?+x:0;
-  const ev=Array.isArray(d.events)?d.events.slice(-4).reverse():[];
+  const ev=Array.isArray(d.events)?d.events.filter(e=>e.t==='goal'||e.t==='conceded').slice(-4).reverse():[];
   const head=d.state==="ft"?`<span>Full time · Game ${esc(d.n)}</span>`:`<span class="livechip">LIVE</span><span>${d.half===2?"2nd":"1st"} half · Game ${esc(d.n)}</span>`;
   document.getElementById("next").innerHTML=`<div class="k">${head}</div>`+
    `<div class="row"><i style="background:var(--red)"></i><b>${esc(team)}</b><em>${n(d.gf)}</em></div>`+
    `<div class="row"><i style="background:#8a9a8f"></i><b>${esc(d.opp||"Opponent")}</b><em>${n(d.ga)}</em></div>`+
-   `<div class="lstats"><div><b>${n(d.shots)}</b>Shots</div><div><b>${n(d.onTarget)}</b>On target${n(d.shots)?" · "+Math.round(n(d.onTarget)/n(d.shots)*100)+"%":""}</div><div><b>${n(d.saves)}</b>Saves</div></div>`+
-   (ev.length?`<ul class="lfeed">${ev.map(e=>`<li>${esc(FEED[e.t]||"")} · ${e.h===2?"2nd":"1st"} half · ${ago(e.at)}</li>`).join("")}</ul>`:"")+
+   (ev.length?`<ul class="lfeed">${ev.filter(e=>FEED[e.t]).map(e=>`<li>${esc(FEED[e.t]||"")} · ${e.h===2?"2nd":"1st"} half · ${ago(e.at)}</li>`).join("")}</ul>`:"")+
    `<div class="meta"><span>Updated ${ago(d.updatedAt||Date.now())}</span></div>`;
 };
 onValue(ref(db,"live"),snap=>{live=snap.val();window.applyLive()});
