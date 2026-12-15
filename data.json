@@ -6,7 +6,7 @@
   "division": "Division 4",
   "season": "Winter 2026",
   "leagueUrl": "https://www.ottawafootysevens.com/league_fixtures.seam?divisionId=6689",
-  "updated": "2026-12-14T15:10",
+  "updated": "2026-12-15T08:21",
   "games": [
     {
       "n": 1,
@@ -42,8 +42,18 @@
       "n": 4,
       "date": "2026-12-21",
       "time": "8:00pm",
-      "field": "uOttawa Lees (1)",
+      "field": "Louis Riel (3)",
       "opp": "Last Spartans",
+      "gf": null,
+      "ga": null,
+      "note": ""
+    },
+    {
+      "n": 5,
+      "date": "2027-01-04",
+      "time": "11:00pm",
+      "field": "RA Centre Turf (1)",
+      "opp": "Unathletico Ottawa",
       "gf": null,
       "ga": null,
       "note": ""
